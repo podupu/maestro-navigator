@@ -1,0 +1,137 @@
+{
+  "name": "maestro-navigator-vscode",
+  "displayName": "Maestro Navigator",
+  "description": "Settings-driven navigation, validation, hover, and run controls for YAML path commands",
+  "publisher": "local",
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": { "vscode": "^1.61.0" },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onCommand:maestroNavigator.runCurrentFlow",
+    "onCommand:maestroNavigator.runCurrentFlowIos",
+    "onCommand:maestroNavigator.runCurrentFlowAndroid",
+    "onCommand:maestroNavigator.runCurrentFolder",
+    "onCommand:maestroNavigator.runWorkspaceFlows",
+    "onCommand:maestroNavigator.runDoctor"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "maestroNavigator.runCurrentFlow",
+        "title": "Maestro: Run Current Flow"
+      },
+      {
+        "command": "maestroNavigator.runCurrentFlowIos",
+        "title": "Maestro: Run Current Flow (iOS)"
+      },
+      {
+        "command": "maestroNavigator.runCurrentFlowAndroid",
+        "title": "Maestro: Run Current Flow (Android)"
+      },
+      {
+        "command": "maestroNavigator.runCurrentFolder",
+        "title": "Maestro: Run Current Folder"
+      },
+      {
+        "command": "maestroNavigator.runWorkspaceFlows",
+        "title": "Maestro: Run Workspace Flows"
+      },
+      {
+        "command": "maestroNavigator.runDoctor",
+        "title": "Maestro: Run Doctor Checks"
+      }
+    ],
+    "configuration": {
+      "title": "Maestro Navigator",
+      "properties": {
+        "maestroNavigator.pathKeys": {
+          "type": "array",
+          "description": "YAML keys treated as file paths for links/definition/hover/diagnostics.",
+          "default": ["runFlow", "runScript", "evalScript", "loadEnv", "file", "image"],
+          "items": { "type": "string" }
+        },
+        "maestroNavigator.flowIndicators": {
+          "type": "array",
+          "description": "Keys used to decide whether a YAML file should show run CodeLens buttons.",
+          "default": ["appId", "runFlow", "runScript", "onFlowStart", "onFlowComplete", "evalScript", "loadEnv"],
+          "items": { "type": "string" }
+        },
+        "maestroNavigator.terminalName": {
+          "type": "string",
+          "description": "Terminal name used for run commands.",
+          "default": "Maestro Test"
+        },
+        "maestroNavigator.run.currentFlowTemplate": {
+          "type": "string",
+          "description": "Command template for 'Run Current Flow'. Variables: ${workspaceRoot}, ${cwd}, ${target}, ${targetRelative}, ${targetDir}, ${targetDirRelative}, ${envArgs}",
+          "default": "maestro test ${envArgs} \"${targetRelative}\""
+        },
+        "maestroNavigator.run.currentFlowIosTemplate": {
+          "type": "string",
+          "description": "Command template for 'Run Current Flow (iOS)'. Variables: ${workspaceRoot}, ${cwd}, ${target}, ${targetRelative}, ${targetDir}, ${targetDirRelative}, ${envArgs}",
+          "default": "maestro test ${envArgs} --platform ios \"${targetRelative}\""
+        },
+        "maestroNavigator.run.currentFlowAndroidTemplate": {
+          "type": "string",
+          "description": "Command template for 'Run Current Flow (Android)'. Variables: ${workspaceRoot}, ${cwd}, ${target}, ${targetRelative}, ${targetDir}, ${targetDirRelative}, ${envArgs}",
+          "default": "maestro test ${envArgs} --platform android \"${targetRelative}\""
+        },
+        "maestroNavigator.run.currentFolderTemplate": {
+          "type": "string",
+          "description": "Command template for 'Run Current Folder'. Variables: ${workspaceRoot}, ${cwd}, ${target}, ${targetRelative}, ${targetDir}, ${targetDirRelative}, ${envArgs}",
+          "default": "maestro test ${envArgs} \"${targetRelative}\""
+        },
+        "maestroNavigator.run.workspaceTemplate": {
+          "type": "string",
+          "description": "Command template for 'Run Workspace Flows'. Variables: ${workspaceRoot}, ${cwd}, ${target}, ${targetRelative}, ${targetDir}, ${targetDirRelative}, ${envArgs}",
+          "default": "maestro test ${envArgs} ."
+        },
+        "maestroNavigator.env.enabled": {
+          "type": "boolean",
+          "description": "Load and export environment variables from configured env files before run commands.",
+          "default": true
+        },
+        "maestroNavigator.env.files": {
+          "type": "array",
+          "description": "Env files resolved from workspace root and loaded in order (later files override earlier files).",
+          "default": [".env"],
+          "items": { "type": "string" }
+        },
+        "maestroNavigator.env.fileEncoding": {
+          "type": "string",
+          "description": "Encoding used to read env files.",
+          "default": "utf8"
+        },
+        "maestroNavigator.doctor.enabled": {
+          "type": "boolean",
+          "description": "Enable doctor checks before test execution.",
+          "default": true
+        },
+        "maestroNavigator.doctor.runOnFirstRun": {
+          "type": "boolean",
+          "description": "Run doctor automatically only once per workspace before tests.",
+          "default": true
+        },
+        "maestroNavigator.doctor.stopRunOnFailure": {
+          "type": "boolean",
+          "description": "Stop running tests when required doctor checks fail.",
+          "default": false
+        },
+        "maestroNavigator.doctor.checks": {
+          "type": "array",
+          "description": "Doctor checks to run. Supported values: maestro, java, adb, xcode, androidDevice, iosSimulator.",
+          "default": ["maestro", "java", "adb", "xcode", "androidDevice", "iosSimulator"],
+          "items": { "type": "string" }
+        },
+        "maestroNavigator.doctor.showOutput": {
+          "type": "boolean",
+          "description": "Show the doctor output panel after checks.",
+          "default": true
+        }
+      }
+    }
+  }
+}
