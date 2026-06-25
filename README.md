@@ -1,6 +1,10 @@
 # Maestro Navigator
 
-Maestro Navigator is a VS Code extension that improves YAML-based Maestro flow authoring with:
+Maestro Navigator is a VS Code extension that improves YAML-based Maestro flow authoring and is especially useful for navigating parent flows and subflows while running tests on both iOS and Android with a single editor workflow.
+
+It is built to help QA and mobile teams move faster with clear flow intent, reliable path navigation, and one-click execution across platforms.
+
+Core capabilities:
 
 - Path link support (Cmd+Click)
 - Go to Definition for local path references
@@ -126,7 +130,7 @@ tags:
 - runFlow:
     file: flows/onboarding/account-entry.yaml
 - tapOn:
-    image: assets/onboarding/account-entry-continue.png
+  image: assets/onboarding/continue.png
 - runScript: scripts/setup.js
 - evalScript: scripts/assertions.js
 - loadEnv: env/test.env
@@ -139,37 +143,37 @@ What you get:
 - Hover shows target preview
 - CodeLens run actions appear at top if file looks like a Maestro flow
 
+## Why Teams Use This
+
+- Navigate nested subflows quickly with file and runFlow references
+- Keep flow intent visible with hover previews and diagnostics
+- Run the same flow on iOS and Android from one place
+- Reduce context switching between YAML editing and terminal execution
+
+## Discoverability Keywords
+
+Use these keywords in project descriptions, release notes, and social posts:
+
+- maestro
+- maestro flows
+- maestro subflow
+- mobile test automation
+- ios automation
+- android automation
+- cross platform testing
+- yaml flow navigation
+- vscode extension
+- qa productivity
+- shift left testing
+- ci friendly mobile tests
+
 ## Add Images And Videos To README
 
-Use standard Markdown for images:
-
-```md
 ![Account Entry Screen](assets/onboarding/continue.png)
-```
 
-Example with title text:
-
-```md
-![Account Entry Screen](assets/onboarding/continue.png "Account Entry Continue Button")
-```
-
-For videos, Markdown does not natively support an inline player. Use HTML in GitHub README files:
-
-```html
-<video
-  src="docs/media/demo.mp4"
-  demo
-  controls
-  width="900"
-  poster="assets/onboarding/continue.png"
-></video>
-```
-
-If you prefer pure Markdown, use a GIF preview instead of MP4:
-
-```md
 ![Account Entry Demo](docs/media/account-entry-demo.gif)
-```
+
+<video src="docs/media/demo.mp4" controls width="900" poster="assets/onboarding/continue.png"></video>
 
 Recommended media folders:
 
